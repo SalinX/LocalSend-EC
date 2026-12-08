@@ -1,0 +1,232 @@
+diff --git a/src/runtime/sys_darwin.go b/src/runtime/sys_darwin.go
+index 48ad5af..91a70df 100644
+--- a/src/runtime/sys_darwin.go
++++ b/src/runtime/sys_darwin.go
+@@ -333,9 +333,9 @@ func nanotime_trampoline()
+ //go:nosplit
+ //go:cgo_unsafe_args
+ func walltime() (int64, int32) {
+-	var t timespec
++	var t timeval
+ 	libcCall(unsafe.Pointer(abi.FuncPCABI0(walltime_trampoline)), unsafe.Pointer(&t))
+-	return t.tv_sec, int32(t.tv_nsec)
++	return t.tv_sec, t.tv_usec * 1000
+ }
+ func walltime_trampoline()
+ 
+@@ -621,7 +621,7 @@ func proc_regionfilename_trampoline()
+ //go:cgo_import_dynamic libc_mach_vm_region mach_vm_region "/usr/lib/libSystem.B.dylib""
+ //go:cgo_import_dynamic libc_mach_timebase_info mach_timebase_info "/usr/lib/libSystem.B.dylib"
+ //go:cgo_import_dynamic libc_mach_absolute_time mach_absolute_time "/usr/lib/libSystem.B.dylib"
+-//go:cgo_import_dynamic libc_clock_gettime clock_gettime "/usr/lib/libSystem.B.dylib"
++//go:cgo_import_dynamic libc_gettimeofday gettimeofday "/usr/lib/libSystem.B.dylib"
+ //go:cgo_import_dynamic libc_sigaction sigaction "/usr/lib/libSystem.B.dylib"
+ //go:cgo_import_dynamic libc_pthread_sigmask pthread_sigmask "/usr/lib/libSystem.B.dylib"
+ //go:cgo_import_dynamic libc_sigaltstack sigaltstack "/usr/lib/libSystem.B.dylib"
+diff --git a/src/runtime/sys_darwin_amd64.s b/src/runtime/sys_darwin_amd64.s
+index 99d67a9..4b692e5 100644
+--- a/src/runtime/sys_darwin_amd64.s
++++ b/src/runtime/sys_darwin_amd64.s
+@@ -113,9 +113,8 @@ initialized:
+ 	RET
+ 
+ TEXT runtime·walltime_trampoline(SB),NOSPLIT,$0
+-	MOVQ	DI, SI			// arg 2 timespec
+-	MOVL	$CLOCK_REALTIME, DI	// arg 1 clock_id
+-	CALL	libc_clock_gettime(SB)
++	XORL	SI, SI
++	CALL	libc_gettimeofday(SB)
+ 	RET
+ 
+ TEXT runtime·sigaction_trampoline(SB),NOSPLIT,$0
+diff --git a/src/cmd/link/internal/ld/macho.go b/src/cmd/link/internal/ld/macho.go
+index 65ae126..02cb254 100644
+--- a/src/cmd/link/internal/ld/macho.go
++++ b/src/cmd/link/internal/ld/macho.go
+@@ -427,7 +427,12 @@ func (ctxt *Link) domacho() {
+ 		if buildcfg.GOOS == "ios" {
+ 			machoPlatform = PLATFORM_IOS
+ 		}
+-		if ctxt.LinkMode == LinkInternal && machoPlatform == PLATFORM_MACOS {
++		if ctxt.LinkMode == LinkInternal && machoPlatform == PLATFORM_MACOS && ctxt.Arch.Family == sys.AMD64 {
++			version := uint32(10<<16 | 11<<8)
++			ml := newMachoLoad(ctxt.Arch, imacho.LC_VERSION_MIN_MACOSX, 2)
++			ml.data[0] = version
++			ml.data[1] = version
++		} else if ctxt.LinkMode == LinkInternal && machoPlatform == PLATFORM_MACOS {
+ 			var version uint32
+ 			switch ctxt.Arch.Family {
+ 			case sys.ARM64, sys.AMD64:
+diff --git a/src/crypto/x509/internal/macos/security.go b/src/crypto/x509/internal/macos/security.go
+index 6af19ba..b860fa7 100644
+--- a/src/crypto/x509/internal/macos/security.go
++++ b/src/crypto/x509/internal/macos/security.go
+@@ -95,13 +95,13 @@ func x509_SecTrustSetVerifyDate_trampoline()
+ 
+ //go:cgo_import_dynamic x509_SecTrustEvaluate SecTrustEvaluate "/System/Library/Frameworks/Security.framework/Versions/A/Security"
+ 
+-func SecTrustEvaluate(trustObj CFRef) (CFRef, error) {
+-	var result CFRef
++func SecTrustEvaluate(trustObj CFRef) (int32, error) {
++	var result int32
+ 	ret := syscall(abi.FuncPCABI0(x509_SecTrustEvaluate_trampoline), uintptr(trustObj), uintptr(unsafe.Pointer(&result)), 0, 0, 0, 0)
+ 	if int32(ret) != 0 {
+ 		return 0, OSStatus{"SecTrustEvaluate", int32(ret)}
+ 	}
+-	return CFRef(result), nil
++	return result, nil
+ }
+ func x509_SecTrustEvaluate_trampoline()
+ 
+@@ -145,3 +145,19 @@ func SecTrustCopyCertificateChain(trustObj CFRef) (CFRef, error) {
+ 	return CFRef(ret), nil
+ }
+ func x509_SecTrustCopyCertificateChain_trampoline()
++
++//go:cgo_import_dynamic x509_SecTrustGetCertificateCount SecTrustGetCertificateCount "/System/Library/Frameworks/Security.framework/Versions/A/Security"
++func SecTrustGetCertificateCount(trustObj CFRef) int {
++	return int(syscall(abi.FuncPCABI0(x509_SecTrustGetCertificateCount_trampoline), uintptr(trustObj), 0, 0, 0, 0, 0))
++}
++func x509_SecTrustGetCertificateCount_trampoline()
++
++//go:cgo_import_dynamic x509_SecTrustGetCertificateAtIndex SecTrustGetCertificateAtIndex "/System/Library/Frameworks/Security.framework/Versions/A/Security"
++func SecTrustGetCertificateAtIndex(trustObj CFRef, index int) (CFRef, error) {
++	ret := syscall(abi.FuncPCABI0(x509_SecTrustGetCertificateAtIndex_trampoline), uintptr(trustObj), uintptr(index), 0, 0, 0, 0)
++	if ret == 0 {
++		return 0, errors.New("x509: missing certificate in macOS trust chain")
++	}
++	return CFRef(ret), nil
++}
++func x509_SecTrustGetCertificateAtIndex_trampoline()
+diff --git a/src/crypto/x509/internal/macos/security.s b/src/crypto/x509/internal/macos/security.s
+index ca5337c..1119c55 100644
+--- a/src/crypto/x509/internal/macos/security.s
++++ b/src/crypto/x509/internal/macos/security.s
+@@ -25,3 +25,9 @@ TEXT ·x509_SecCertificateCopyData_trampoline(SB),NOSPLIT,$0-0
+ 	JMP x509_SecCertificateCopyData(SB)
+ TEXT ·x509_SecTrustCopyCertificateChain_trampoline(SB),NOSPLIT,$0-0
+ 	JMP x509_SecTrustCopyCertificateChain(SB)
++
++TEXT ·x509_SecTrustGetCertificateCount_trampoline(SB),NOSPLIT,$0-0
++	JMP x509_SecTrustGetCertificateCount(SB)
++TEXT ·x509_SecTrustGetCertificateAtIndex_trampoline(SB),NOSPLIT,$0-0
++	JMP x509_SecTrustGetCertificateAtIndex(SB)
++
+diff --git a/src/crypto/x509/root_darwin.go b/src/crypto/x509/root_darwin.go
+index 3e9aa1b..111896f 100644
+--- a/src/crypto/x509/root_darwin.go
++++ b/src/crypto/x509/root_darwin.go
+@@ -59,27 +59,25 @@ func (c *Certificate) systemVerify(opts *VerifyOptions) (chains [][]*Certificate
+ 	// always enforce its SCT requirements, and there are still _some_ people
+ 	// using TLS or OCSP for that.
+ 
+-	if ret, err := macos.SecTrustEvaluateWithError(trustObj); err != nil {
+-		switch ret {
+-		case macos.ErrSecCertificateExpired:
+-			return nil, CertificateInvalidError{c, Expired, err.Error()}
+-		case macos.ErrSecHostNameMismatch:
+-			return nil, HostnameError{c, opts.DNSName}
+-		case macos.ErrSecNotTrusted:
+-			return nil, UnknownAuthorityError{Cert: c}
+-		default:
+-			return nil, fmt.Errorf("x509: %s", err)
+-		}
++	result, err := macos.SecTrustEvaluate(trustObj)
++	if err != nil {
++		return nil, fmt.Errorf("x509: %w", err)
++	}
++	const (
++		secTrustResultProceed     = 1
++		secTrustResultUnspecified = 4
++	)
++	if result != secTrustResultProceed && result != secTrustResultUnspecified {
++		return nil, UnknownAuthorityError{Cert: c}
+ 	}
+ 
+ 	chain := [][]*Certificate{{}}
+-	chainRef, err := macos.SecTrustCopyCertificateChain(trustObj)
+-	if err != nil {
+-		return nil, err
+-	}
+-	defer macos.CFRelease(chainRef)
+-	for i := 0; i < macos.CFArrayGetCount(chainRef); i++ {
+-		certRef := macos.CFArrayGetValueAtIndex(chainRef, i)
++	for i, count := 0, macos.SecTrustGetCertificateCount(trustObj); i < count; i++ {
++		certRef, err := macos.SecTrustGetCertificateAtIndex(trustObj, i)
++		if err != nil {
++			return nil, err
++		}
++
+ 		cert, err := exportCertificate(certRef)
+ 		if err != nil {
+ 			return nil, err
+diff --git a/src/syscall/zsyscall_darwin_amd64.go b/src/syscall/zsyscall_darwin_amd64.go
+index fe4a264..d75266c 100644
+--- a/src/syscall/zsyscall_darwin_amd64.go
++++ b/src/syscall/zsyscall_darwin_amd64.go
+@@ -380,23 +380,37 @@ func libc_pipe_trampoline()
+ 
+ // THIS FILE IS GENERATED BY THE COMMAND AT THE TOP; DO NOT EDIT
+ 
+-func utimensat(dirfd int, path string, times *[2]Timespec, flags int) (err error) {
+-	var _p0 *byte
+-	_p0, err = BytePtrFromString(path)
+-	if err != nil {
+-		return
+-	}
+-	_, _, e1 := syscall6(abi.FuncPCABI0(libc_utimensat_trampoline), uintptr(dirfd), uintptr(unsafe.Pointer(_p0)), uintptr(unsafe.Pointer(times)), uintptr(flags), 0, 0)
+-	if e1 != 0 {
+-		err = errnoErr(e1)
+-	}
+-	return
+-}
+-
++func utimensat(dirfd int, path string, times *[2]Timespec, flags int) error {
++	if dirfd != _AT_FDCWD || flags != 0 {
++		return ENOSYS
++	}
++	if times == nil {
++		return utimes(path, nil)
++	}
++	var values [2]Timeval
++	var previous Stat_t
++	if times[0].Nsec == -2 || times[1].Nsec == -2 {
++		if err := Stat(path, &previous); err != nil {
++			return err
++		}
++	}
++	for i, value := range times {
++		if value.Nsec == -2 {
++			value = previous.Atimespec
++			if i == 1 {
++				value = previous.Mtimespec
++			}
++		}
++		if value.Nsec < 0 || value.Nsec >= 1000000000 {
++			return EINVAL
++		}
++		values[i] = Timeval{Sec: value.Sec, Usec: int32(value.Nsec / 1000)}
++	}
++	return utimes(path, &values)
++}
++
+ func libc_utimensat_trampoline()
+ 
+-//go:cgo_import_dynamic libc_utimensat utimensat "/usr/lib/libSystem.B.dylib"
+-
+ // THIS FILE IS GENERATED BY THE COMMAND AT THE TOP; DO NOT EDIT
+ 
+ func kill(pid int, signum int, posix int) (err error) {
+diff --git a/src/syscall/zsyscall_darwin_amd64.s b/src/syscall/zsyscall_darwin_amd64.s
+index 3dc0e4e..4fcff30 100644
+--- a/src/syscall/zsyscall_darwin_amd64.s
++++ b/src/syscall/zsyscall_darwin_amd64.s
+@@ -53,8 +53,6 @@ TEXT ·libc_ioctl_trampoline(SB),NOSPLIT,$0-0
+ 	JMP	libc_ioctl(SB)
+ TEXT ·libc_pipe_trampoline(SB),NOSPLIT,$0-0
+ 	JMP	libc_pipe(SB)
+-TEXT ·libc_utimensat_trampoline(SB),NOSPLIT,$0-0
+-	JMP	libc_utimensat(SB)
+ TEXT ·libc_kill_trampoline(SB),NOSPLIT,$0-0
+ 	JMP	libc_kill(SB)
+ TEXT ·libc_access_trampoline(SB),NOSPLIT,$0-0

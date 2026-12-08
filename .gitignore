@@ -1,0 +1,8 @@
+.DS_Store
+build/
+DerivedData/
+__pycache__/
+/code-release/
+/release/
+xcuserdata/
+*.xcuserstate

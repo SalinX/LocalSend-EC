@@ -1,0 +1,346 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		100000000000000000000001 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000001 /* main.m */; };
+		100000000000000000000002 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000002 /* AppDelegate.m */; };
+		100000000000000000000003 /* LSDevice.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000004 /* LSDevice.m */; };
+		100000000000000000000004 /* LSDiscoveryService.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000007 /* LSDiscoveryService.m */; };
+		100000000000000000000005 /* LSMainWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000009 /* LSMainWindowController.m */; };
+		100000000000000000000006 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000000000000000000006 /* Cocoa.framework */; };
+		100000000000000000000007 /* GCDAsyncSocket.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000013 /* GCDAsyncSocket.m */; };
+		100000000000000000000008 /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000000000000000000016 /* Security.framework */; };
+		100000000000000000000009 /* LSIdentityManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000017 /* LSIdentityManager.m */; };
+		100000000000000000000010 /* LSHTTPServer.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000019 /* LSHTTPServer.m */; };
+		100000000000000000000011 /* LSHTTPClient.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000021 /* LSHTTPClient.m */; };
+		100000000000000000000012 /* LSSettingsStore.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000023 /* LSSettingsStore.m */; };
+		100000000000000000000013 /* CoreImage.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000000000000000000031 /* CoreImage.framework */; };
+		100000000000000000000014 /* LocalSendEC-1024.png in Resources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000027 /* LocalSendEC-1024.png */; };
+		100000000000000000000015 /* LocalSendEC.icns in Resources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000028 /* LocalSendEC.icns */; };
+		100000000000000000000016 /* download.html in Resources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000029 /* download.html */; };
+		100000000000000000000017 /* upload.html in Resources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000030 /* upload.html */; };
+		100000000000000000000018 /* error-403.html in Resources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000032 /* error-403.html */; };
+		100000000000000000000019 /* LocalSend logo license in Resources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000033 /* LocalSend logo license */; };
+		100000000000000000000020 /* CoreServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 200000000000000000000034 /* CoreServices.framework */; };
+		100000000000000000000021 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 400000000000000000000005 /* Localizable.strings */; };
+        100000000000000000000022 /* LSWebRTCBridge.m in Sources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000036; };
+        100000000000000000000023 /* localsend-webrtc in Resources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000038; };
+        100000000000000000000024 /* THIRD_PARTY_NOTICES.txt in Resources */ = {isa = PBXBuildFile; fileRef = 200000000000000000000041 /* THIRD_PARTY_NOTICES.txt */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		200000000000000000000001 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		200000000000000000000002 /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
+		200000000000000000000003 /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
+		200000000000000000000004 /* LSDevice.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LSDevice.m; sourceTree = "<group>"; };
+		200000000000000000000005 /* LSDevice.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LSDevice.h; sourceTree = "<group>"; };
+		200000000000000000000007 /* LSDiscoveryService.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LSDiscoveryService.m; sourceTree = "<group>"; };
+		200000000000000000000008 /* LSDiscoveryService.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LSDiscoveryService.h; sourceTree = "<group>"; };
+		200000000000000000000009 /* LSMainWindowController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LSMainWindowController.m; sourceTree = "<group>"; };
+		200000000000000000000010 /* LSMainWindowController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LSMainWindowController.h; sourceTree = "<group>"; };
+		200000000000000000000011 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		200000000000000000000012 /* LocalSend EC.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "LocalSend EC.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		200000000000000000000006 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
+		200000000000000000000013 /* GCDAsyncSocket.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ThirdParty/CocoaAsyncSocket/GCDAsyncSocket.m; sourceTree = SOURCE_ROOT; };
+		200000000000000000000014 /* GCDAsyncSocket.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ThirdParty/CocoaAsyncSocket/GCDAsyncSocket.h; sourceTree = SOURCE_ROOT; };
+		200000000000000000000015 /* CocoaAsyncSocket License */ = {isa = PBXFileReference; lastKnownFileType = text; path = ThirdParty/CocoaAsyncSocket/LICENSE.txt; sourceTree = SOURCE_ROOT; };
+		200000000000000000000016 /* Security.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Security.framework; path = System/Library/Frameworks/Security.framework; sourceTree = SDKROOT; };
+		200000000000000000000017 /* LSIdentityManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LSIdentityManager.m; sourceTree = "<group>"; };
+		200000000000000000000018 /* LSIdentityManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LSIdentityManager.h; sourceTree = "<group>"; };
+		200000000000000000000019 /* LSHTTPServer.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LSHTTPServer.m; sourceTree = "<group>"; };
+		200000000000000000000020 /* LSHTTPServer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LSHTTPServer.h; sourceTree = "<group>"; };
+		200000000000000000000021 /* LSHTTPClient.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LSHTTPClient.m; sourceTree = "<group>"; };
+		200000000000000000000022 /* LSHTTPClient.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LSHTTPClient.h; sourceTree = "<group>"; };
+		200000000000000000000023 /* LSSettingsStore.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LSSettingsStore.m; sourceTree = "<group>"; };
+		200000000000000000000024 /* LSSettingsStore.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LSSettingsStore.h; sourceTree = "<group>"; };
+		200000000000000000000025 /* Resources */ = {isa = PBXGroup; path = Resources; sourceTree = "<group>"; children = (200000000000000000000027 /* LocalSendEC-1024.png */, 200000000000000000000028 /* LocalSendEC.icns */, 200000000000000000000029 /* download.html */, 200000000000000000000030 /* upload.html */, 200000000000000000000032 /* error-403.html */, 200000000000000000000041 /* THIRD_PARTY_NOTICES.txt */, 400000000000000000000005 /* Localizable.strings */,); };
+		200000000000000000000027 /* LocalSendEC-1024.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "LocalSendEC-1024.png"; sourceTree = "<group>"; };
+		200000000000000000000028 /* LocalSendEC.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = "LocalSendEC.icns"; sourceTree = "<group>"; };
+		200000000000000000000029 /* download.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "download.html"; sourceTree = "<group>"; };
+		200000000000000000000030 /* upload.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "upload.html"; sourceTree = "<group>"; };
+		200000000000000000000032 /* error-403.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = "error-403.html"; sourceTree = "<group>"; };
+		200000000000000000000031 /* CoreImage.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreImage.framework; path = System/Library/Frameworks/CoreImage.framework; sourceTree = SDKROOT; };
+		200000000000000000000033 /* LocalSend logo license */ = {isa = PBXFileReference; lastKnownFileType = text; path = ThirdParty/LocalSend-LICENSE; sourceTree = SOURCE_ROOT; };
+		200000000000000000000034 /* CoreServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreServices.framework; path = System/Library/Frameworks/CoreServices.framework; sourceTree = SDKROOT; };
+		200000000000000000000035 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		200000000000000000000039 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = "en.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		200000000000000000000041 /* THIRD_PARTY_NOTICES.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "THIRD_PARTY_NOTICES.txt"; sourceTree = "<group>"; };
+        200000000000000000000036 /* LSWebRTCBridge.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LSWebRTCBridge.m; sourceTree = "<group>"; };
+        200000000000000000000037 /* LSWebRTCBridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LSWebRTCBridge.h; sourceTree = "<group>"; };
+        200000000000000000000038 /* localsend-webrtc */ = {isa = PBXFileReference; lastKnownFileType = compiled.mach-o.executable; path = "WebRTC/bin/localsend-webrtc"; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		300000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000000000000000000006 /* Cocoa.framework in Frameworks */,
+				100000000000000000000008 /* Security.framework in Frameworks */,
+				100000000000000000000013 /* CoreImage.framework in Frameworks */,
+				100000000000000000000020 /* MobileCoreServices.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		400000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				400000000000000000000002 /* main */,
+				400000000000000000000004 /* ThirdParty */,
+				400000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		400000000000000000000002 /* main */ = {
+			isa = PBXGroup;
+			path = main;
+			sourceTree = "<group>";
+			children = (
+				200000000000000000000001 /* main.m */,
+				200000000000000000000002 /* AppDelegate.m */,
+				200000000000000000000003 /* AppDelegate.h */,
+				200000000000000000000004 /* LSDevice.m */,
+				200000000000000000000005 /* LSDevice.h */,
+				200000000000000000000007 /* LSDiscoveryService.m */,
+				200000000000000000000008 /* LSDiscoveryService.h */,
+				200000000000000000000009 /* LSMainWindowController.m */,
+				200000000000000000000010 /* LSMainWindowController.h */,
+				200000000000000000000017 /* LSIdentityManager.m */,
+				200000000000000000000018 /* LSIdentityManager.h */,
+				200000000000000000000019 /* LSHTTPServer.m */,
+				200000000000000000000020 /* LSHTTPServer.h */,
+				200000000000000000000021 /* LSHTTPClient.m */,
+				200000000000000000000022 /* LSHTTPClient.h */,
+				200000000000000000000023 /* LSSettingsStore.m */,
+				200000000000000000000024 /* LSSettingsStore.h */,
+                200000000000000000000036,
+                200000000000000000000037,
+                200000000000000000000038,
+				200000000000000000000025 /* Resources */,
+				200000000000000000000011 /* Info.plist */,
+			);
+		};
+		400000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			name = Products;
+			sourceTree = "<group>";
+			children = (
+				200000000000000000000012 /* LocalSend EC.app */,
+			);
+		};
+		400000000000000000000004 /* ThirdParty */ = {
+			isa = PBXGroup;
+			children = (
+				200000000000000000000013 /* GCDAsyncSocket.m */,
+				200000000000000000000014 /* GCDAsyncSocket.h */,
+				200000000000000000000015 /* CocoaAsyncSocket License */,
+				200000000000000000000033 /* LocalSend logo license */,
+			);
+			name = ThirdParty;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXVariantGroup section */
+		400000000000000000000005 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (200000000000000000000039 /* en */, 200000000000000000000035 /* zh-Hans */,);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin PBXNativeTarget section */
+		500000000000000000000001 /* LocalSend */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 700000000000000000000002 /* Build configuration list for PBXNativeTarget "LocalSend" */;
+			buildPhases = (
+				600000000000000000000001 /* Sources */,
+				300000000000000000000001 /* Frameworks */,
+				600000000000000000000002 /* Resources */,
+				600000000000000000000003 /* Bundle additional localizations */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LocalSend;
+			productName = "LocalSend EC";
+				productReference = 200000000000000000000012 /* LocalSend EC.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		500000000000000000000002 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 0820;
+				ORGANIZATIONNAME = LocalSend;
+				TargetAttributes = {
+					500000000000000000000001 = { CreatedOnToolsVersion = 8.2.1; };
+				};
+			};
+			buildConfigurationList = 700000000000000000000001 /* Build configuration list for PBXProject "LocalSend" */;
+			compatibilityVersion = "Xcode 8.0";
+			developmentRegion = en;
+			knownRegions = (en, "zh-Hans", Base,);
+			mainGroup = 400000000000000000000001;
+			productRefGroup = 400000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (500000000000000000000001 /* LocalSend */,);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		600000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000000000000000000001 /* main.m in Sources */,
+				100000000000000000000002 /* AppDelegate.m in Sources */,
+				100000000000000000000003 /* LSDevice.m in Sources */,
+				100000000000000000000004 /* LSDiscoveryService.m in Sources */,
+				100000000000000000000005 /* LSMainWindowController.m in Sources */,
+				100000000000000000000007 /* GCDAsyncSocket.m in Sources */,
+				100000000000000000000009 /* LSIdentityManager.m in Sources */,
+				100000000000000000000010 /* LSHTTPServer.m in Sources */,
+				100000000000000000000011 /* LSHTTPClient.m in Sources */,
+				100000000000000000000012 /* LSSettingsStore.m in Sources */,
+                100000000000000000000022,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXResourcesBuildPhase section */
+		600000000000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				100000000000000000000014 /* LocalSendEC-1024.png in Resources */,
+				100000000000000000000015 /* LocalSendEC.icns in Resources */,
+				100000000000000000000016 /* download.html in Resources */,
+				100000000000000000000017 /* upload.html in Resources */,
+				100000000000000000000018 /* error-403.html in Resources */,
+				100000000000000000000019 /* LocalSend logo license in Resources */,
+				100000000000000000000021 /* Localizable.strings in Resources */,
+                100000000000000000000023,
+				100000000000000000000024 /* THIRD_PARTY_NOTICES.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		600000000000000000000003 /* Bundle additional localizations */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			inputPaths = ("$(SRCROOT)/scripts/copy-localizations.sh",);
+			outputPaths = ();
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "/bin/bash \"$SRCROOT/scripts/copy-localizations.sh\"";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		700000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/ThirdParty/CocoaAsyncSocket";
+				MACOSX_DEPLOYMENT_TARGET = 10.11;
+				SDKROOT = macosx;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		700000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/ThirdParty/CocoaAsyncSocket";
+				MACOSX_DEPLOYMENT_TARGET = 10.11;
+				SDKROOT = macosx;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		700000000000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				INFOPLIST_FILE = main/Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = 10.11;
+				PRODUCT_BUNDLE_IDENTIFIER = org.localsend.ec;
+				PRODUCT_NAME = "LocalSend EC";
+				SDKROOT = macosx;
+				CODE_SIGN_IDENTITY = "";
+				CODE_SIGNING_REQUIRED = NO;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_APP_SANDBOX = NO;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/ThirdParty/CocoaAsyncSocket";
+			};
+			name = Debug;
+		};
+		700000000000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				INFOPLIST_FILE = main/Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = 10.11;
+				PRODUCT_BUNDLE_IDENTIFIER = org.localsend.ec;
+				PRODUCT_NAME = "LocalSend EC";
+				SDKROOT = macosx;
+				CODE_SIGN_IDENTITY = "";
+				CODE_SIGNING_REQUIRED = NO;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_APP_SANDBOX = NO;
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/ThirdParty/CocoaAsyncSocket";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		700000000000000000000001 /* Build configuration list for PBXProject "LocalSend" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				700000000000000000000003 /* Debug */,
+				700000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		700000000000000000000002 /* Build configuration list for PBXNativeTarget "LocalSend" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				700000000000000000000005 /* Debug */,
+				700000000000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 500000000000000000000002 /* Project object */;
+}
