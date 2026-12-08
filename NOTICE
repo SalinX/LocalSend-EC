@@ -1,0 +1,35 @@
+LocalSend EC
+
+LocalSend EC is an unofficial Objective-C and AppKit implementation of the
+LocalSend protocol for Intel Macs running OS X 10.11. LocalSend EC is
+distributed under the Apache License, Version 2.0. See LICENSE.
+
+LocalSend v1.19.0
+Copyright 2022-2026 Tien Do Nam
+Source: https://github.com/localsend/localsend/tree/v1.19.0
+Protocol reference: https://github.com/localsend/protocol
+License: ThirdParty/LocalSend-LICENSE
+
+main/Resources/download.html and error-403.html are from the
+upstream browser sharing pages. main/Resources/upload.html adapts
+the upstream page with localized labels, progress text and completion feedback.
+The LocalSendEC icon resources and the AppKit mark adapt the upstream
+LocalSend logo for this OS X port.
+
+The LocalSend name and mark identify the upstream project. Apache License
+2.0 does not grant trademark rights. LocalSend EC is independently maintained
+and is not endorsed by the upstream project.
+
+CocoaAsyncSocket
+Copyright (c) 2017, Deusty, LLC
+Source: https://github.com/robbiehanson/CocoaAsyncSocket
+License: ThirdParty/CocoaAsyncSocket/LICENSE.txt
+The vendored socket class is modified for the OS X 10.11 backport, including
+client certificate handling and scoped IPv6 support.
+
+The WebRTC helper uses Go, Gorilla WebSocket, Pion and other modules.
+The Go compatibility patch modifies parts of the Go 1.26.1 runtime,
+linker, certificate verification and system call bindings for OS X 10.11.
+See WebRTC/LICENSE-Go, WebRTC/PATENTS-Go and WebRTC/LICENSES for the
+toolchain and module notices. The application bundles a combined copy
+in THIRD_PARTY_NOTICES.txt.
